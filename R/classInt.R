@@ -686,9 +686,9 @@ fish <- function(x, k) {
    work <- double(m*k)
    iwork <- integer(m*k)
    res <- double(k*4)
-   out <- .Fortran("fish", as.integer(m), as.double(x), as.integer(k),
+   out <- .Fortran(C_fish, as.integer(m), as.double(x), as.integer(k),
       as.integer(m), as.double(work), as.integer(m), as.integer(iwork),
-      as.double(res), PACKAGE="classInt")[[8]]
+      as.double(res))[[8]]
    out <- matrix(out, k, 4)
    out
 }

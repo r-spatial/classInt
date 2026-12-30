@@ -1,4 +1,4 @@
-useDynLib(classInt)
+useDynLib(classInt, .registration = TRUE, .fixes = "C_")
 
 importFrom(stats, quantile, kmeans, hclust, na.omit, dist, cutree, ecdf, dnorm, sd)
 importFrom(graphics, plot, abline, rect, par)
